@@ -1,4 +1,4 @@
-from src.knowledge.knowledgebase import load_events, load_venues
+from src.knowledge.knowledge_base import load_events, load_venues
 from src.knowledge.constraints import build_csp_inputs
 
 
@@ -141,82 +141,84 @@ def backtracking(csp,assignment,domains,event_attendance,venue_capacity,best_sol
             del assignment[next_event]
     return best_solution,best_score
 
-#loads event and venue inof deom project datafiles tgat eric made
-real_events=load_events()
-real_venues=load_venues()
+# only runs when this file is run directly, so the tests can import the solver
+if __name__ == "__main__":
+    #loads event and venue inof deom project datafiles tgat eric made
+    real_events=load_events()
+    real_venues=load_venues()
 
-#converts our data  into CS_ variables ,domains,cinstraints,and scoring inputs
-real_variables,real_domains,real_constraint,real_attendance,real_capacity=build_csp_inputs(
-    real_events,real_venues
-)
-#creates csp problem using real project data
-real_problem=CSP(
-    real_variables,real_domains,real_constraint
-)
-#runs backtracking solver to find best scehdule
-real_solution,real_score=backtracking(
-    real_problem,{},
-    real_domains,real_attendance,real_capacity
-)
-#displays final schdule
-print("\n final schedule=")
-print("Solution:", real_solution)
-print("Unused seat score:", real_score)
-print("Allocation attempts:", real_problem.attempts)
+    #converts our data  into CS_ variables ,domains,cinstraints,and scoring inputs
+    real_variables,real_domains,real_constraint,real_attendance,real_capacity=build_csp_inputs(
+        real_events,real_venues
+    )
+    #creates csp problem using real project data
+    real_problem=CSP(
+        real_variables,real_domains,real_constraint
+    )
+    #runs backtracking solver to find best scehdule
+    real_solution,real_score=backtracking(
+        real_problem,{},
+        real_domains,real_attendance,real_capacity
+    )
+    #displays final schdule
+    print("\n final schedule=")
+    print("Solution:", real_solution)
+    print("Unused seat score:", real_score)
+    print("Allocation attempts:", real_problem.attempts)
 
-# Validate the schedule, independently checks that the complted schdeule contains every event
-#and satisfies constraints
-print("\n schedule validation")
-print("Valid schedule:", validate_schedule(real_problem, real_solution))
-#confirms evry event allocation belongs to its original domai
-for event in real_events:
-    assert real_solution[event.id] in real_domains[event.id]
-    
-print("Domain validation passed")
-#displays assigned venue and time for each event
-for event in real_events:
-    venue_id, slot = real_solution[event.id]
+    # Validate the schedule, independently checks that the complted schdeule contains every event
+    #and satisfies constraints
+    print("\n schedule validation")
+    print("Valid schedule:", validate_schedule(real_problem, real_solution))
+    #confirms evry event allocation belongs to its original domai
+    for event in real_events:
+        assert real_solution[event.id] in real_domains[event.id]
 
-    venue = next(v for v in real_venues if v.id == venue_id)
+    print("Domain validation passed")
+    #displays assigned venue and time for each event
+    for event in real_events:
+        venue_id, slot = real_solution[event.id]
 
-    print(event.name, "->", venue.name, slot)
-    
-#confirms each venue has sufficient capacity for its assigned event
-for event in real_events:
-    venue_id,slot=real_solution[event.id]
-    venue = next(v for v in real_venues if v.id==venue_id)
-    assert event.attendees<=venue.capacity
-    
-print("Capacity validation passed")
-    #confirms assigned venues contain all requried event features
-for event in real_events:
-    venue_id,slot=real_solution[event.id]
-    venue=next(v for v in real_venues if v.id==venue_id)
-    assert event.required_features.issubset(venue.features)
-    
-print("feature validation passed")
-#Confirms that evry event is assigned to an available venue time slot.
-for event in real_events:
-    venue_id,slot=real_solution[event.id]
-    venue=next(v for v in real_venues if v.id==venue_id)
-    assert slot in venue.available_slots
-print("availabilty validation passed")
-#python -m src.reasoning.csp
+        venue = next(v for v in real_venues if v.id == venue_id)
 
-#we dont want to trust the solver like its a fact
+        print(event.name, "->", venue.name, slot)
 
-recalculated_score=0
+    #confirms each venue has sufficient capacity for its assigned event
+    for event in real_events:
+        venue_id,slot=real_solution[event.id]
+        venue = next(v for v in real_venues if v.id==venue_id)
+        assert event.attendees<=venue.capacity
 
-for event in real_events:
-    venue_id,slot=real_solution[event.id]
-    venue=next(v for v in real_venues if v.id==venue_id)
-    
-    recalculated_score+=venue.capacity - event.attendees
-    
-    
-assert recalculated_score==real_score
+    print("Capacity validation passed")
+        #confirms assigned venues contain all requried event features
+    for event in real_events:
+        venue_id,slot=real_solution[event.id]
+        venue=next(v for v in real_venues if v.id==venue_id)
+        assert event.required_features.issubset(venue.features)
 
-print("Real schdeule score veeifcation passed")
-print("recalcuated score",recalculated_score)
-#should return 220 again
+    print("feature validation passed")
+    #Confirms that evry event is assigned to an available venue time slot.
+    for event in real_events:
+        venue_id,slot=real_solution[event.id]
+        venue=next(v for v in real_venues if v.id==venue_id)
+        assert slot in venue.available_slots
+    print("availabilty validation passed")
+    #python -m src.reasoning.csp
+
+    #we dont want to trust the solver like its a fact
+
+    recalculated_score=0
+
+    for event in real_events:
+        venue_id,slot=real_solution[event.id]
+        venue=next(v for v in real_venues if v.id==venue_id)
+
+        recalculated_score+=venue.capacity - event.attendees
+
+
+    assert recalculated_score==real_score
+
+    print("Real schdeule score veeifcation passed")
+    print("recalcuated score",recalculated_score)
+    #should return 220 again
 
