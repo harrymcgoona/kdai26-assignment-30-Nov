@@ -1,0 +1,4 @@
+[
+  {"id": "E1", "name": "Ethics Seminar", "event_type": "seminar", "attendees": 20, "organiser": "Dr Byrne", "group": "TU850/2", "extra_features": []},
+  {"id": "E2", "name": "Logic Seminar", "event_type": "seminar", "attendees": 15, "organiser": "Dr Byrne", "group": "TU850/3", "extra_features": []}
+]

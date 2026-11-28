@@ -1,0 +1,4 @@
+[
+  {"id": "E1", "name": "Open Day Welcome Talk", "event_type": "lecture", "attendees": 400, "organiser": "Dr Smith", "group": "ALL", "extra_features": []},
+  {"id": "E2", "name": "Python Lab", "event_type": "lab", "attendees": 35, "organiser": "Dr Smith", "group": "TU850/3", "extra_features": []}
+]

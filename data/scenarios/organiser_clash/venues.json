@@ -1,0 +1,4 @@
+[
+  {"id": "V1", "name": "Seminar Room A", "capacity": 30, "features": ["projector"], "available_slots": ["Mon-09:00"]},
+  {"id": "V2", "name": "Seminar Room B", "capacity": 30, "features": ["projector"], "available_slots": ["Mon-09:00"]}
+]

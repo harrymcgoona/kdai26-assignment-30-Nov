@@ -1,0 +1,15 @@
+[
+  {"id": "E1", "name": "AI Lecture", "event_type": "lecture", "attendees": 180, "organiser": "Dr Smith", "group": "TU850/3", "extra_features": []},
+  {"id": "E2", "name": "Python Lab", "event_type": "lab", "attendees": 35, "organiser": "Dr Smith", "group": "TU850/3", "extra_features": []},
+  {"id": "E3", "name": "Ethics Seminar", "event_type": "seminar", "attendees": 25, "organiser": "Dr Byrne", "group": "TU850/2", "extra_features": []},
+  {"id": "E4", "name": "Guest Talk", "event_type": "guest_talk", "attendees": 120, "organiser": "Dr Byrne", "group": "ALL", "extra_features": []},
+  {"id": "E5", "name": "Maths Exam", "event_type": "exam", "attendees": 140, "organiser": "Dr Kelly", "group": "TU850/2", "extra_features": []},
+  {"id": "E6", "name": "Databases Lecture", "event_type": "lecture", "attendees": 90, "organiser": "Dr Murphy", "group": "TU850/2", "extra_features": []},
+  {"id": "E7", "name": "Data Visualisation Lab", "event_type": "lab", "attendees": 28, "organiser": "Dr Murphy", "group": "TU850/2", "extra_features": []},
+  {"id": "E8", "name": "Statistics Tutorial", "event_type": "seminar", "attendees": 18, "organiser": "Dr Kelly", "group": "TU850/1", "extra_features": ["whiteboard"]},
+  {"id": "E9", "name": "Robotics Lab", "event_type": "lab", "attendees": 22, "organiser": "Dr Walsh", "group": "TU850/1", "extra_features": []},
+  {"id": "E10", "name": "Industry Panel", "event_type": "guest_talk", "attendees": 200, "organiser": "Dr Byrne", "group": "TU850/3", "extra_features": []},
+  {"id": "E11", "name": "Programming Exam", "event_type": "exam", "attendees": 220, "organiser": "Dr Smith", "group": "TU850/1", "extra_features": []},
+  {"id": "E12", "name": "Final Year Project Briefing", "event_type": "lecture", "attendees": 60, "organiser": "Dr Walsh", "group": "TU850/4", "extra_features": []},
+  {"id": "E13", "name": "Logic Seminar", "event_type": "seminar", "attendees": 15, "organiser": "Dr Byrne", "group": "TU850/3", "extra_features": []}
+]
