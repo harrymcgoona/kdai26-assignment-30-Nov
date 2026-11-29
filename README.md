@@ -41,3 +41,10 @@ There are 45 tests in `tests/`:
 - `test_solver.py`: full runs on the real data and scenarios, MRV, forward checking, and cases with no solution
 
 The solver tests check the schedule again themselves rather than trusting the solver's own output.
+
+## Running the Solver
+
+Run `main.py` with a scenario folder name from `data/scenarios/` as a positional argument:
+
+```powershell
+.\.venv\Scripts\python.exe main.py original_5_events
