@@ -1,4 +1,5 @@
-# kdai26-assignment-30-Nov-## Data
+# kdai26-assignment-30-Nov-
+## Data
 
 The knowledge base reads two JSON files in `data/`:
 
@@ -21,7 +22,7 @@ The rules in `knowledge_base.py` work out what room features each event needs fr
 `src/input/data_validation.py` checks the files before they are loaded: missing fields, bad numbers, badly written slots, duplicate ids, unknown event types and events that no room can hold. If something is wrong it lists every problem at once.
 
 ```
-python -m src.input.data_validation
+.\.venv\Scripts\python.exe -m src.input.data_validation
 ```
 
 This prints each event, what it needs and how many venue/slot options it has.
@@ -30,7 +31,7 @@ This prints each event, what it needs and how many venue/slot options it has.
 
 ```
 pip install -r requirements.txt
-python -m pytest -v
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 There are 45 tests in `tests/`:
@@ -48,3 +49,6 @@ Run `main.py` with a scenario folder name from `data/scenarios/` as a positional
 
 ```powershell
 .\.venv\Scripts\python.exe main.py original_5_events
+.\.venv\Scripts\python.exe main.py organiser_clash
+.\.venv\Scripts\python.exe main.py large_13_events
+.\.venv\Scripts\python.exe main.py no_room_big_enough
