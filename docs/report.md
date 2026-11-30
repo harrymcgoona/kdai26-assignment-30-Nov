@@ -7,7 +7,7 @@ Rather than hardcoding room requirements onto every event in `events.json`, `kno
 
 ### CSP Definition
 - **Variables:** Events requiring room and timeslot assignments.
-- **Domains:** Compatible `(room, timeslot)` pairs built from `venues.json` availability and inferred event requirements.
+- **Domains:** Compatible `(Venue, slot)` pairs built from `venues.json` availability and inferred event requirements.
 - **Hard Constraints:**
   - **Capacity:** Venue capacity must meet or exceed event attendance.
   - **Features:** Venue must satisfy all inferred equipment and layout requirements.
@@ -24,7 +24,7 @@ Rather than hardcoding room requirements onto every event in `events.json`, `kno
 
 ### Search & Heuristics
 - **Backtracking with Minimum Remaining Values (MRV):** At each branching step, the solver selects the unassigned event with the smallest remaining legal domain. Tightly constrained events are assigned first, surfacing dead ends near the top of the search tree.
-- **Forward Checking:** Whenever an event is assigned a `(room, timeslot)` pair, conflicting values are immediately pruned from the domains of unassigned events that share the same room, organiser, or class group.
+- **Forward Checking:** Whenever an event is assigned a `(Venue, slot)` pair, conflicting values are immediately pruned from the domains of unassigned events that share the same room, organiser, or class group.
 - **Solution Evaluation:** Complete valid assignments are scored according to seat-fit efficiency, retaining the highest-scoring schedule discovered during search.
 
 ---
@@ -50,5 +50,5 @@ Rather than hardcoding room requirements onto every event in `events.json`, `kno
 - **Exponential Worst-Case Scaling:** While `large_13_events` completes cleanly, exhaustive search for an optimal score grows exponentially as event count and constraint density increase.
 - **Planned Enhancements:**
   - **Branch-and-Bound Pruning:** Track partial unused-seat penalties during search and abandon branches that cannot beat the best score found so far.
-  - **Least Constraining Value (LCV):** Order candidate `(room, timeslot)` choices to eliminate the fewest options for neighboring unassigned events.
+  - **Least Constraining Value (LCV):** Order candidate `(Venue, slot)` choices to eliminate the fewest options for neighboring unassigned events.
   - **AC-3 Arc Consistency:** Strengthen pre-search domain reduction across pairwise constraints before branching begins.
