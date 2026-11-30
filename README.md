@@ -24,3 +24,33 @@ The rules in `knowledge_base.py` work out what room features each event needs fr
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.input.data_validation
+```
+
+This prints each event, what it needs and how many venue/slot options it has.
+
+## Testing
+
+```powershell
+pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+There are 45 tests in `tests/`:
+
+- `test_knowledge_base.py`: forward chaining rules and the loaders
+- `test_constraints.py`: capacity, features, double booking, organiser and group clashes, domain building
+- `test_data_validation.py`: the data checks catch bad input
+- `test_solver.py`: full runs on the real data and scenarios, MRV, forward checking, and cases with no solution
+
+The solver tests check the schedule again themselves rather than trusting the solver's own output.
+
+## Running the Solver
+
+Run `main.py` with a scenario folder name from `data/scenarios/` as a positional argument:
+
+```powershell
+.\.venv\Scripts\python.exe main.py original_5_events
+.\.venv\Scripts\python.exe main.py organiser_clash
+.\.venv\Scripts\python.exe main.py large_13_events
+.\.venv\Scripts\python.exe main.py no_room_big_enough
+```
